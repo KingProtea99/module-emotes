@@ -1,0 +1,21 @@
+# MealKit UI (hand-written): one speech bubble (emotes module). The game places it over a character.
+#   use emotes modules/emotes/ui/emote_bubble.ui
+# View model: emotes::BubbleVm (modules/emotes/view/EmotesView.h).
+@format ui 1
+board emote_bubble 1920 1080
+  frame bubble
+    pos 860 300
+    size hug hug
+    constraints center center
+    visible shown
+    layout row
+    padding 16 24
+    fill #FFFFFFF0
+    radius 28
+    text sticker
+      content {text}
+      fontSize 36
+      color #202430
+    end
+  end
+end

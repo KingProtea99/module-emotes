@@ -1,0 +1,4 @@
+# Emotes module text (Korean).
+@format strings 1
+emotes.title = 감정 표현
+emotes.locked = 잠김

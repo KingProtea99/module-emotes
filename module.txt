@@ -1,0 +1,14 @@
+# MealKit source module (docs/MODULES.md in the engine). Read by the engine build and tools\module.ps1.
+@format module 1
+name emotes
+version 0.1.0
+engine 0.9.74
+title Emotes
+summary Emotes and stickers: a wheel of gestures and speech bubbles everyone sees
+category characters
+features Emotes written as text, no code | Sticker bubbles over characters | Cooldowns and unlockable emotes | Ready-made emote wheel
+summary.ko 감정 표현과 스티커: 모두에게 보이는 제스처와 말풍선
+features.ko 코드 없이 글로 쓰는 감정 표현 | 캐릭터 위 스티커 말풍선 | 재사용 대기와 해금 | 바로 쓰는 선택 화면
+tags multiplayer social anime emote ui
+icon gameplay
+requires sim 0.1

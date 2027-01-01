@@ -1,0 +1,24 @@
+# Example emotes: copy to your project's assets/emote/ and edit. (Kept under docs/ so a game does not read it by itself.)
+@format emote 1
+
+emote wave
+  title Wave
+  sticker Hi!
+  seconds 2
+  cooldown 1
+
+emote cheer
+  title Cheer
+  sticker Yay!
+  seconds 2.5
+  cooldown 2
+
+emote sit
+  title Sit down
+
+emote sparkle
+  title Sparkle pose
+  sticker *sparkle*
+  seconds 3
+  cooldown 5
+  locked yes

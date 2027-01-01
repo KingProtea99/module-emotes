@@ -1,0 +1,60 @@
+# MealKit UI (hand-written): the emotes to pick from (emotes module).
+#   use emotes modules/emotes/ui/emote_wheel.ui
+# View model: emotes::WheelVm (modules/emotes/view/EmotesView.h). Action: emotes.play (the action's list index is the row).
+@format ui 1
+board emote_wheel 1920 1080
+  navigation
+  frame window
+    pos 660 240
+    size 600 hug
+    constraints center center
+    visible open
+    layout column
+    gap 16
+    padding 28 32
+    fill #000000D0
+    radius 16
+    text title
+      size fill hug
+      key emotes.title
+      fontSize 36
+      color #FFFFFF
+    end
+    frame rows
+      size fill hug
+      layout column
+      gap 8
+      list rows
+      frame row
+        size fill 56
+        layout row
+        align center
+        gap 16
+        padding 0 16
+        fill #FFFFFF14
+        radius 10
+        button emotes.play
+        on hover fill #FFFFFF28
+        on focus stroke 2 #FFD86A
+        text sticker
+          content {sticker}
+          fontSize 24
+          color #FFD27A
+        end
+        text label
+          size fill hug
+          content {title}
+          fontSize 24
+          color #FFFFFF
+          when {blocked} color #FFFFFF70
+        end
+        text lock
+          key emotes.locked
+          visible locked
+          fontSize 20
+          color #FF8A80
+        end
+      end
+    end
+  end
+end
