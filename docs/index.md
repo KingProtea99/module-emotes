@@ -2,7 +2,7 @@
 
 Gestures and stickers players show each other: wave, cheer, sit, a sparkle pose. You write the list as text; the module keeps who is showing what, the wait between two emotes and which ones are unlocked.
 
-- Version 0.1.0, engine 0.9.74 or later, requires the `sim` engine module
+- Version 0.1.1, engine 0.9.74 or later, requires the `sim` engine module
 - State: `emotes::Emoter`, one per player
 - Code: `sim/Emotes.h` (rules), `sim/EmoteSystem.cpp` (registered system), `view/EmotesView.h` (screens), `editor/Demo.cpp` (demo in the editor)
 
@@ -52,6 +52,8 @@ order
 | Events | `played`, `ended`, `unlocked`, `refused` (`from` picks an emote) |
 | Actions | `play`, `unlock` (with an emote), `stop` |
 
+**Respawns.** A component on `kind Pawn` belongs to one character: a character that respawns starts over. If your characters can fall or die, have the game declare a `Player` kind and put the system there (`kind Player` in game.compose). That takes a little code: `systems.setup(composition, {"Pawn", "Player"}, ...)`, `systems.place(state.parts, "Player", slot, tick)` for every player at match start and when one joins, and `mealkit::sim::Id<PlayerSlot>{slot, 1}` as the id for `systems.act`.
+
 ## From code
 
 ```cpp
@@ -66,8 +68,9 @@ if (moved) emotes::stop(slot.emoter);
 
 ## The screens
 
-`assets/ui/emote_wheel.ui` lists the emotes; `emote_bubble.ui` is one speech bubble you place over a character. Fill them with `emotes::fill(vm, emoter, files, ctx.strings)`. The `emotes.play` action's list index is the emote. A button press reaches only this PC: send it to the simulation as a command (`mealkit::sim::sendCommand`) so every player sees it.
+`assets/ui/emote_wheel.ui` lists the emotes; `emote_bubble.ui` is one speech bubble you place over a character. Fill them with `emotes::fill(vm, emoter, files, ctx.strings)`. The `emotes.play` action's list index is the emote. A button press reaches only this PC: send it to the simulation as a command (`mealkit::sim::sendCommand`) so every player sees it. The screen code takes the engine's strings, so include `mealkit/loc/Strings.h` there.
 
 ## Version history
 
+- 0.1.1: the docs say how to keep what a player has through a respawn, and what the screen code includes
 - 0.1.0: first version
